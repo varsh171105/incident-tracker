@@ -1,0 +1,14 @@
+# Runs MongoDB locally for development:  docker compose up -d
+# Then use MONGODB_URI=mongodb://127.0.0.1:27017/incident-tracker (the default).
+services:
+  mongo:
+    image: mongo:8
+    container_name: incident-tracker-mongo
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
