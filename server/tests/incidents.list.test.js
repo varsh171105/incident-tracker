@@ -66,6 +66,20 @@ describe('GET /api/incidents', () => {
     expect(titles(res)).toEqual(['Critical thing', 'Medium thing', 'Low thing']);
   });
 
+  it('filters by service, case-insensitively', async () => {
+    await createIncident({ title: 'Payments down', service: 'payments-api' });
+    await createIncident({ title: 'Auth flapping', service: 'auth-service' });
+    await createIncident({ title: 'Billing slow', service: 'billing-api' });
+
+    expect(titles(await api().get('/api/incidents?service=payments-api'))).toEqual([
+      'Payments down',
+    ]);
+    expect(titles(await api().get('/api/incidents?service=PAYMENTS-API'))).toEqual([
+      'Payments down',
+    ]);
+    expect(titles(await api().get('/api/incidents?service=billing'))).toEqual([]);
+  });
+
   it('rejects invalid query parameters', async () => {
     const res = await api()
       .get('/api/incidents?status=closed&page=0&limit=1000&sort=random')
