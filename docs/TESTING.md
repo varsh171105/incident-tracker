@@ -6,8 +6,8 @@ in memory with [mongodb-memory-server](https://github.com/typegoose/mongodb-memo
 
 | Level                               | Tools                                | Command              | Tests |
 | ----------------------------------- | ------------------------------------ | -------------------- | ----- |
-| API + unit (backend)                | Vitest, Supertest, in-memory MongoDB | `npm test -w server` | 48    |
-| Components + pages (frontend)       | Vitest, Testing Library, jsdom       | `npm test -w client` | 38    |
+| API + unit (backend)                | Vitest, Supertest, in-memory MongoDB | `npm test -w server` | 49    |
+| Components + pages (frontend)       | Vitest, Testing Library, jsdom       | `npm test -w client` | 39    |
 | End-to-end (whole app in a browser) | Playwright                           | `npm run test:e2e`   | 7     |
 
 `npm test` at the root runs the first two. GitHub Actions runs all three, plus
@@ -30,7 +30,7 @@ database, so tests never depend on each other.
   resolution note required and whitespace-only notes rejected, re-opening clears the
   resolution, comments, default author.
 - **List and stats** (`incidents.list.test.js`): pagination, filters (status,
-  severity, `active`), case-insensitive search over title, description and service,
+  severity, `active`, exact service name), case-insensitive search over title, description and service,
   regex characters searched literally, severity sort order, invalid query parameters,
   repeated parameters rejected, stats with zero data, and mean time to resolve on known
   timestamps.
@@ -47,8 +47,8 @@ database, so tests never depend on each other.
 - `components/IncidentForm.test.jsx`: client validation, focus moves to the first
   invalid field, trimmed payload, server field errors mapped onto inputs, edit mode.
 - `pages/IncidentsPage.test.jsx` (API module mocked): rendering rows, filters read
-  from the URL, debounced search (one request, not one per keystroke), error and
-  retry, empty state.
+  from the URL, debounced search and service filter (one request, not one per
+  keystroke), error and retry, empty state.
 - `utils/*.test.js`: duration formatting and form validation rules.
 
 ### End-to-end (`e2e/incidents.spec.js`)
@@ -81,19 +81,21 @@ at a 375 px mobile width:
 
 ## Bugs found and fixed during development
 
-| #   | Bug                                                                                                          | How it was found                        | Fix                                                                                |
-| --- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------- | ---------------------------------------------------------------------------------- |
-| 1   | An invalid severity produced two errors: the enum error plus a confusing "severityRank must be ≥ 0".         | Reviewing the model's validation output | The hook only sets `severityRank` for known severities.                            |
-| 2   | An unknown request field was reported as `field: "body"` instead of its name.                                | Manual API test with `curl`             | `validate.js` reads the key names from Zod's `unrecognized_keys` issue.            |
-| 3   | A stats test used an update pipeline, which Mongoose 9 rejects by default.                                   | Failing API test                        | The test sets `resolvedAt` from the stored `createdAt` instead.                    |
-| 4   | In demo mode the API inherited `PORT=5173` from the environment and clashed with Vite.                       | Browser preview showed `HTTP 502`       | Demo mode always uses port 4000, the port the Vite proxy expects.                  |
-| 5   | While the API was down, the UI showed a bare `Request failed (HTTP 502)`.                                    | Same preview session                    | Non-JSON 5xx responses get a message that says the server is not responding.       |
-| 6   | The header's "Report incident" button was white text on white.                                               | Visual review                           | Explicit background and text colours.                                              |
-| 7   | An incident resolved straight from Investigating showed Identified and Monitoring as "Done".                 | Resolving an incident in the browser    | The rail reads the timeline and marks those stops "Skipped".                       |
-| 8   | In the form, the Assignee input sat lower than Service when Service showed an error.                         | Visual review of the validation state   | `.field { align-content: start }` stops grid rows from stretching.                 |
-| 9   | On mobile, labels on the vertical rail were misaligned, and tapping a stop left a hover style behind.        | Mobile viewport check                   | Fixed dot width, left-aligned text, hover styles only on `(hover: hover)` devices. |
-| 10  | `useApi` called `setState` synchronously inside an effect (extra render; flagged by the React Hooks linter). | ESLint                                  | `loading` is now derived from which request the current data belongs to.           |
-| 11  | The "Incidents" nav item was not highlighted on detail and edit pages.                                       | Reviewing screenshots                   | Removed `end` from that `NavLink`.                                                 |
+| #   | Bug                                                                                                          | How it was found                        | Fix                                                                                   |
+| --- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------- | ------------------------------------------------------------------------------------- |
+| 1   | An invalid severity produced two errors: the enum error plus a confusing "severityRank must be ≥ 0".         | Reviewing the model's validation output | The hook only sets `severityRank` for known severities.                               |
+| 2   | An unknown request field was reported as `field: "body"` instead of its name.                                | Manual API test with `curl`             | `validate.js` reads the key names from Zod's `unrecognized_keys` issue.               |
+| 3   | A stats test used an update pipeline, which Mongoose 9 rejects by default.                                   | Failing API test                        | The test sets `resolvedAt` from the stored `createdAt` instead.                       |
+| 4   | In demo mode the API inherited `PORT=5173` from the environment and clashed with Vite.                       | Browser preview showed `HTTP 502`       | Demo mode always uses port 4000, the port the Vite proxy expects.                     |
+| 5   | While the API was down, the UI showed a bare `Request failed (HTTP 502)`.                                    | Same preview session                    | Non-JSON 5xx responses get a message that says the server is not responding.          |
+| 6   | The header's "Report incident" button was white text on white.                                               | Visual review                           | Explicit background and text colours.                                                 |
+| 7   | An incident resolved straight from Investigating showed Identified and Monitoring as "Done".                 | Resolving an incident in the browser    | The rail reads the timeline and marks those stops "Skipped".                          |
+| 8   | In the form, the Assignee input sat lower than Service when Service showed an error.                         | Visual review of the validation state   | `.field { align-content: start }` stops grid rows from stretching.                    |
+| 9   | On mobile, labels on the vertical rail were misaligned, and tapping a stop left a hover style behind.        | Mobile viewport check                   | Fixed dot width, left-aligned text, hover styles only on `(hover: hover)` devices.    |
+| 10  | `useApi` called `setState` synchronously inside an effect (extra render; flagged by the React Hooks linter). | ESLint                                  | `loading` is now derived from which request the current data belongs to.              |
+| 11  | The "Incidents" nav item was not highlighted on detail and edit pages.                                       | Reviewing screenshots                   | Removed `end` from that `NavLink`.                                                    |
+| 12  | Each letter typed in the new Service filter sent a request and added a browser-history entry.                | Pressing Back in the browser            | The box waits until typing stops and replaces the history entry, like the search box. |
+| 13  | Adding the Service filter pushed the Sort box onto a row of its own.                                         | Looking at the page                     | The filter bar's grid has room for all five fields.                                   |
 
 ## Known limitations
 

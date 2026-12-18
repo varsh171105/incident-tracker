@@ -11,11 +11,12 @@ import styles from './FilterBar.module.css';
 const SEARCH_DELAY_MS = 300;
 
 /**
- * Search box and filter dropdowns for the incident list.
- * The search box waits until the user stops typing for a moment before
+ * Search box, service box and filter dropdowns for the incident list.
+ * The text boxes wait until the user stops typing for a moment before
  * updating the filters, so we don't send a request on every keystroke.
  *
- * @param {{ values: { search: string, status: string, severity: string, sort: string },
+ * @param {{ values: { search: string, status: string, severity: string,
+ *                     service: string, sort: string },
  *           onChange: (changes: object) => void }} props
  */
 export default function FilterBar({ values, onChange }) {
