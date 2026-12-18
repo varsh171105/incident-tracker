@@ -1,0 +1,101 @@
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5rem 18px 1fr;
+  gap: 0 0.85rem;
+  padding-bottom: 1.1rem;
+}
+
+/* Vertical line joining the markers */
+.entry::before {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  bottom: -0.2rem;
+  left: calc(7.5rem + 0.85rem + 8px);
+  width: 2px;
+  background: var(--rule);
+}
+
+.entry:last-child::before {
+  display: none;
+}
+
+.time {
+  padding-top: 0.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.marker {
+  position: relative;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  margin: 0.35rem 3px 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--panel);
+}
+
+.entry[data-type='status_change'] .marker {
+  background: var(--ink);
+}
+
+.entry[data-type='status_change'][data-to='resolved'] .marker {
+  border-color: var(--resolved);
+  background: var(--resolved);
+}
+
+.entry[data-type='comment'] .marker,
+.entry[data-type='updated'] .marker {
+  border-radius: 2px;
+}
+
+.body {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.message {
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--rule);
+  background: var(--console);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .entry {
+    grid-template-columns: 18px 1fr;
+  }
+
+  .entry::before {
+    left: 8px;
+  }
+
+  .time {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .marker {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+
+  .body {
+    grid-column: 2;
+  }
+}

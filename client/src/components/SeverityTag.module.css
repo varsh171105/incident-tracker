@@ -1,0 +1,36 @@
+.tag {
+  --tone: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.1rem 0.5rem 0.1rem 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 40%, white);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--tone) 9%, white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--tone) 70%, var(--ink));
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.tag[data-severity='critical'] {
+  --tone: var(--sev-critical);
+}
+
+.tag[data-severity='high'] {
+  --tone: var(--sev-high);
+}
+
+.tag[data-severity='medium'] {
+  --tone: var(--sev-medium);
+}
+
+.tag[data-severity='low'] {
+  --tone: var(--sev-low);
+}

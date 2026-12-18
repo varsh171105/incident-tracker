@@ -2,6 +2,7 @@
   "name": "incident-tracker",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "A MERN application for logging technical incidents and tracking them until they are resolved.",
   "author": "K R Varshitha",
   "license": "MIT",
@@ -23,6 +24,13 @@
     "build": "npm run build -w client"
   },
   "devDependencies": {
-    "concurrently": "^10.1.0"
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
   }
 }

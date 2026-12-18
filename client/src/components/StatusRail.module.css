@@ -1,0 +1,258 @@
+/* ---------- Compact rail (lists and cards) ---------- */
+
+.compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+
+.segments {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.segments i {
+  width: 13px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--rule);
+}
+
+.segments i[data-state='done'] {
+  background: var(--ink-soft);
+}
+
+.segments i[data-state='current'] {
+  background: var(--ink);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.compact[data-resolved='true'] .segments i {
+  background: var(--resolved);
+  box-shadow: none;
+}
+
+.compactLabel {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.compact[data-resolved='true'] .compactLabel {
+  color: var(--resolved);
+}
+
+/* ---------- Full rail (detail page) ---------- */
+
+.rail {
+  --dot: 18px;
+  --track-top: 13px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The track runs from the centre of the first stop to the centre of the last. */
+.rail::before,
+.rail::after {
+  content: '';
+  position: absolute;
+  top: var(--track-top);
+  left: 10%;
+  height: 4px;
+  border-radius: 2px;
+  transform: translateY(-50%);
+}
+
+.rail::before {
+  right: 10%;
+  background: var(--rule);
+}
+
+.rail::after {
+  width: calc(80% * var(--fill)); /* --fill is 0..1, set from the component */
+  background: var(--ink);
+  transition: width 400ms ease;
+}
+
+.rail[data-resolved='true']::after {
+  background: var(--resolved);
+}
+
+.stop {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.stopStatic,
+.stopButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0 0.25rem 0.4rem;
+}
+
+.stopButton {
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  cursor: pointer;
+}
+
+.dot {
+  display: block;
+  width: var(--dot);
+  height: var(--dot);
+  /* Every dot box is 26px tall, so labels line up whatever the dot size. */
+  margin-block: calc(var(--track-top) - var(--dot) / 2);
+  border: 3px solid var(--rule-strong);
+  border-radius: 50%;
+  background: var(--console);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.hint,
+.action {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+/* Passed stops */
+.stop[data-state='done'] .dot {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+/* Passed without ever being in that status (e.g. open -> resolved) */
+.stop[data-state='skipped'] .dot {
+  border-color: var(--ink);
+  background: var(--panel);
+}
+
+.stop[data-state='skipped'] .label {
+  color: var(--muted);
+}
+
+/* Current stop: bigger, solid, with a slow pulse while the incident is active. */
+.stop[data-state='current'] .dot {
+  --dot: 26px;
+  border-color: var(--ink);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 5px var(--ink);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+.rail[data-resolved='true'] .stop[data-state='done'] .dot {
+  border-color: var(--resolved);
+  background: var(--resolved);
+}
+
+.rail[data-resolved='true'] .stop[data-state='skipped'] .dot {
+  border-color: var(--resolved);
+}
+
+.rail[data-resolved='true'] .stop[data-state='current'] .dot {
+  border-color: var(--resolved);
+  box-shadow: inset 0 0 0 26px var(--resolved);
+  animation: none;
+}
+
+.stop[data-state='current'] .hint {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.stop[data-state='ahead'] .label {
+  color: var(--muted);
+}
+
+/* Reachable stops: dashed ring + an explicit action word. */
+.stop[data-state='next'] .dot {
+  border-style: dashed;
+  border-color: var(--ink);
+  background: var(--panel);
+}
+
+.stop[data-state='next'] .action {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.stopButton:hover .dot,
+.stop[data-selected='true'] .dot {
+  border-style: solid;
+  background: var(--ink);
+}
+
+.stop[data-selected='true'] .stopButton {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow:
+      inset 0 0 0 5px var(--ink),
+      0 0 0 0 color-mix(in srgb, var(--ink) 35%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow:
+      inset 0 0 0 5px var(--ink),
+      0 0 0 12px transparent;
+  }
+}
+
+/* On narrow screens the rail runs top to bottom. */
+@media (max-width: 640px) {
+  .rail {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .rail::before,
+  .rail::after {
+    display: none;
+  }
+
+  .stop {
+    text-align: left;
+  }
+
+  .stopStatic,
+  .stopButton {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.25rem 0.75rem;
+    padding: 0.35rem 0.5rem;
+    text-align: left;
+  }
+
+  /* Every dot takes 26px of width so the labels line up. */
+  .dot {
+    margin-block: 0;
+    margin-inline: calc((26px - var(--dot)) / 2);
+  }
+
+  .hint,
+  .action {
+    width: 100%;
+    padding-left: calc(26px + 0.75rem);
+  }
+}

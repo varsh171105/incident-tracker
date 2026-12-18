@@ -12,6 +12,8 @@ import { seedDatabase } from './sampleData.js';
 console.log('Starting in-memory MongoDB (the first run downloads a MongoDB binary)...');
 const mongod = await MongoMemoryServer.create();
 
-await startServer({ mongoUri: mongod.getUri('incident-tracker') });
+// Always port 4000: that is where the React dev server's proxy sends /api calls,
+// even if the shell has a PORT variable set for something else.
+await startServer({ mongoUri: mongod.getUri('incident-tracker'), port: 4000 });
 const count = await seedDatabase();
 console.log(`Demo mode: in-memory MongoDB with ${count} sample incidents. Data resets on restart.`);

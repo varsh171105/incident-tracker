@@ -1,0 +1,29 @@
+/* Shared page header used by the list, form and not-found pages. */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-stretch: 125%;
+  font-weight: 800;
+}
+
+.intro {
+  max-width: 60ch;
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-underline-offset: 3px;
+}

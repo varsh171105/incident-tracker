@@ -1,0 +1,153 @@
+.page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.page > a:first-of-type {
+  margin-bottom: 0;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.headerText {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 52rem;
+}
+
+.title {
+  font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  color: var(--muted);
+}
+
+.byline strong {
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.confirm {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--sev-critical);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--sev-critical) 5%, white);
+}
+
+.confirmButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.main {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.block {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.25rem 1.4rem 1.4rem;
+}
+
+.resolution {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.25rem 1.4rem;
+  border-left: 4px solid var(--resolved);
+}
+
+.resolution h2 {
+  color: var(--resolved);
+}
+
+.prose {
+  max-width: 70ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  position: sticky;
+  top: 1rem;
+  padding: 0.5rem 1.1rem;
+}
+
+.facts dl {
+  margin: 0;
+}
+
+.fact {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.fact:last-child {
+  border-bottom: 0;
+}
+
+.fact dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fact dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .facts {
+    position: static;
+    order: -1;
+  }
+
+  .facts dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    column-gap: 1rem;
+  }
+
+  .fact:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+}
