@@ -54,10 +54,36 @@ describe('IncidentsPage', () => {
 
     await screen.findByText('No incidents match these filters.');
     expect(listIncidents).toHaveBeenCalledWith(
-      { search: '', status: 'active', severity: 'high', sort: 'severity', page: 1, limit: 10 },
+      {
+        search: '',
+        status: 'active',
+        severity: 'high',
+        service: '',
+        sort: 'severity',
+        page: 1,
+        limit: 10,
+      },
       expect.objectContaining({ signal: expect.any(AbortSignal) }),
     );
     expect(screen.getByLabelText('Status')).toHaveValue('active');
+  });
+
+  it('filters by service after the user stops typing', async () => {
+    const user = userEvent.setup();
+    vi.mocked(listIncidents).mockResolvedValue(page([incident]));
+    renderAt('/incidents');
+    await screen.findByRole('link', { name: incident.title });
+
+    await user.type(screen.getByLabelText('Service'), 'payments-api');
+
+    await waitFor(() =>
+      expect(listIncidents).toHaveBeenLastCalledWith(
+        expect.objectContaining({ service: 'payments-api' }),
+        expect.anything(),
+      ),
+    );
+    // One request on load + one after typing, not one per keystroke.
+    expect(listIncidents).toHaveBeenCalledTimes(2);
   });
 
   it('searches after the user stops typing', async () => {

@@ -35,6 +35,21 @@ export default function FilterBar({ values, onChange }) {
     return () => clearTimeout(timer);
   }, [searchText, values.search, onChange]);
 
+  // The service box works the same way as the search box.
+  const [serviceText, setServiceText] = useState(values.service);
+  const [lastService, setLastService] = useState(values.service);
+
+  if (values.service !== lastService) {
+    setLastService(values.service);
+    setServiceText(values.service);
+  }
+
+  useEffect(() => {
+    if (serviceText.trim() === values.service) return undefined;
+    const timer = setTimeout(() => onChange({ service: serviceText.trim() }), SEARCH_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [serviceText, values.service, onChange]);
+
   return (
     <div className={styles.bar} role="search">
       <div className={`field ${styles.search}`}>
@@ -49,6 +64,21 @@ export default function FilterBar({ values, onChange }) {
           value={searchText}
           maxLength={100}
           onChange={(event) => setSearchText(event.target.value)}
+        />
+      </div>
+
+      <div className="field">
+        <label className="field__label" htmlFor="filter-service">
+          Service
+        </label>
+        <input
+          id="filter-service"
+          type="text"
+          className="input"
+          placeholder="Affected service"
+          value={serviceText}
+          maxLength={60}
+          onChange={(event) => setServiceText(event.target.value)}
         />
       </div>
 

@@ -9,7 +9,7 @@ import { useApi } from '../hooks/useApi.js';
 import styles from './Page.module.css';
 
 const PAGE_SIZE = 10;
-const DEFAULTS = { search: '', status: '', severity: '', sort: 'newest' };
+const DEFAULTS = { search: '', status: '', severity: '', service: '', sort: 'newest' };
 
 /**
  * Searchable, filterable list of incidents.
@@ -24,10 +24,13 @@ export default function IncidentsPage() {
     search: searchParams.get('search') ?? DEFAULTS.search,
     status: searchParams.get('status') ?? DEFAULTS.status,
     severity: searchParams.get('severity') ?? DEFAULTS.severity,
+    service: searchParams.get('service') ?? DEFAULTS.service,
     sort: searchParams.get('sort') ?? DEFAULTS.sort,
   };
   const page = Math.max(1, Number(searchParams.get('page')) || 1);
-  const hasFilters = Boolean(filters.search || filters.status || filters.severity);
+  const hasFilters = Boolean(
+    filters.search || filters.status || filters.severity || filters.service,
+  );
 
   const { data, error, loading, reload } = useApi(
     (signal) => listIncidents({ ...filters, page, limit: PAGE_SIZE }, { signal }),
@@ -48,7 +51,7 @@ export default function IncidentsPage() {
           return next;
         },
         // Typing in the search box should not create a history entry per word.
-        { replace: 'search' in changes },
+        { replace: 'search' in changes || 'service' in changes },
       );
     },
     [setSearchParams],
