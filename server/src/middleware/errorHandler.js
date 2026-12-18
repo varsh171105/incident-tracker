@@ -15,7 +15,6 @@ export function notFound(req, _res, next) {
  * so controllers don't need try/catch blocks.
  */
 // Express recognises error handlers by their four arguments, so `_next` must stay.
-// eslint-disable-next-line no-unused-vars
 export function errorHandler(err, _req, res, _next) {
   const { statusCode, body } = toResponse(err);
 
@@ -57,7 +56,9 @@ function toResponse(err) {
   return {
     statusCode: 500,
     body: {
-      error: { message: isProduction ? 'Internal server error' : err.message || 'Internal server error' },
+      error: {
+        message: isProduction ? 'Internal server error' : err.message || 'Internal server error',
+      },
     },
   };
 }

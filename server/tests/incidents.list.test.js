@@ -35,12 +35,17 @@ describe('GET /api/incidents', () => {
 
   it('searches title, description and service, case-insensitively', async () => {
     await createIncident({ title: 'Login page is down', service: 'auth-service' });
-    await createIncident({ title: 'Emails delayed', description: 'SMTP relay queue is growing fast' });
+    await createIncident({
+      title: 'Emails delayed',
+      description: 'SMTP relay queue is growing fast',
+    });
     await createIncident({ title: 'Unrelated problem', service: 'billing' });
 
     expect(titles(await api().get('/api/incidents?search=LOGIN'))).toEqual(['Login page is down']);
     expect(titles(await api().get('/api/incidents?search=smtp'))).toEqual(['Emails delayed']);
-    expect(titles(await api().get('/api/incidents?search=auth-serv'))).toEqual(['Login page is down']);
+    expect(titles(await api().get('/api/incidents?search=auth-serv'))).toEqual([
+      'Login page is down',
+    ]);
   });
 
   it('treats regex characters in search text literally', async () => {

@@ -116,7 +116,10 @@ describe('POST /api/incidents/:id/comments', () => {
 
   it('rejects an empty comment', async () => {
     const { id } = await createIncident();
-    const res = await api().post(`/api/incidents/${id}/comments`).send({ message: '  ' }).expect(400);
+    const res = await api()
+      .post(`/api/incidents/${id}/comments`)
+      .send({ message: '  ' })
+      .expect(400);
     expect(res.body.error.details[0].field).toBe('message');
   });
 

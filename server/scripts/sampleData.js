@@ -17,9 +17,23 @@ const SAMPLE_INCIDENTS = [
     assignee: 'Arjun Mehta',
     createdMinutesAgo: 95,
     events: [
-      { at: 85, status: 'investigating', author: 'Arjun Mehta', note: 'Paged payments on-call. Error rate is 38% and climbing.' },
-      { at: 70, comment: 'Gateway logs show upstream timeouts to the payments database.', author: 'Arjun Mehta' },
-      { at: 50, status: 'identified', author: 'Arjun Mehta', note: 'DB connection pool size was reduced from 50 to 5 in the 2.14.0 config. Rolling back.' },
+      {
+        at: 85,
+        status: 'investigating',
+        author: 'Arjun Mehta',
+        note: 'Paged payments on-call. Error rate is 38% and climbing.',
+      },
+      {
+        at: 70,
+        comment: 'Gateway logs show upstream timeouts to the payments database.',
+        author: 'Arjun Mehta',
+      },
+      {
+        at: 50,
+        status: 'identified',
+        author: 'Arjun Mehta',
+        note: 'DB connection pool size was reduced from 50 to 5 in the 2.14.0 config. Rolling back.',
+      },
     ],
   },
   {
@@ -32,8 +46,18 @@ const SAMPLE_INCIDENTS = [
     assignee: 'Sneha Iyer',
     createdMinutesAgo: 180,
     events: [
-      { at: 160, status: 'investigating', author: 'Sneha Iyer', note: 'Reproduced with a test tenant.' },
-      { at: 120, comment: 'New certificate fingerprint is not in our trusted list yet. Waiting on security team approval.', author: 'Sneha Iyer' },
+      {
+        at: 160,
+        status: 'investigating',
+        author: 'Sneha Iyer',
+        note: 'Reproduced with a test tenant.',
+      },
+      {
+        at: 120,
+        comment:
+          'New certificate fingerprint is not in our trusted list yet. Waiting on security team approval.',
+        author: 'Sneha Iyer',
+      },
     ],
   },
   {
@@ -47,8 +71,18 @@ const SAMPLE_INCIDENTS = [
     createdMinutesAgo: 300,
     events: [
       { at: 290, status: 'investigating', author: 'Vikram Shah' },
-      { at: 240, status: 'identified', author: 'Vikram Shah', note: 'Only 2 of 8 worker pods were running after the node pool upgrade.' },
-      { at: 200, status: 'monitoring', author: 'Vikram Shah', note: 'Scaled workers back to 8. Backlog draining at ~3k messages/min.' },
+      {
+        at: 240,
+        status: 'identified',
+        author: 'Vikram Shah',
+        note: 'Only 2 of 8 worker pods were running after the node pool upgrade.',
+      },
+      {
+        at: 200,
+        status: 'monitoring',
+        author: 'Vikram Shah',
+        note: 'Scaled workers back to 8. Backlog draining at ~3k messages/min.',
+      },
     ],
   },
   {
@@ -73,8 +107,18 @@ const SAMPLE_INCIDENTS = [
     createdMinutesAgo: 2880,
     events: [
       { at: 2860, status: 'investigating', author: 'Meera Pillai' },
-      { at: 2800, status: 'identified', author: 'Meera Pillai', note: 'Scheduler retried the job while the first run was still active. No distributed lock.' },
-      { at: 2700, status: 'resolved', author: 'Meera Pillai', note: 'Voided duplicates, re-issued 37 invoices and added a lock so only one billing run can execute at a time.' },
+      {
+        at: 2800,
+        status: 'identified',
+        author: 'Meera Pillai',
+        note: 'Scheduler retried the job while the first run was still active. No distributed lock.',
+      },
+      {
+        at: 2700,
+        status: 'resolved',
+        author: 'Meera Pillai',
+        note: 'Voided duplicates, re-issued 37 invoices and added a lock so only one billing run can execute at a time.',
+      },
     ],
   },
   {
@@ -88,7 +132,12 @@ const SAMPLE_INCIDENTS = [
     createdMinutesAgo: 4320,
     events: [
       { at: 4300, status: 'investigating', author: 'Arjun Mehta' },
-      { at: 4200, status: 'resolved', author: 'Arjun Mehta', note: 'Restarted the indexing consumer and re-indexed the last 24 hours of product changes.' },
+      {
+        at: 4200,
+        status: 'resolved',
+        author: 'Arjun Mehta',
+        note: 'Restarted the indexing consumer and re-indexed the last 24 hours of product changes.',
+      },
     ],
   },
   {
@@ -113,9 +162,24 @@ const SAMPLE_INCIDENTS = [
     createdMinutesAgo: 7200,
     events: [
       { at: 7195, status: 'investigating', author: 'Vikram Shah' },
-      { at: 7180, status: 'identified', author: 'Vikram Shah', note: 'N+1 query in the new order history endpoint overloads the read replica.' },
-      { at: 7170, status: 'monitoring', author: 'Vikram Shah', note: 'Rolled back to 3.1.4. Error rate back to normal.' },
-      { at: 7155, status: 'resolved', author: 'Vikram Shah', note: 'Rollback confirmed stable for 15 minutes. Fix tracked for release 3.2.1.' },
+      {
+        at: 7180,
+        status: 'identified',
+        author: 'Vikram Shah',
+        note: 'N+1 query in the new order history endpoint overloads the read replica.',
+      },
+      {
+        at: 7170,
+        status: 'monitoring',
+        author: 'Vikram Shah',
+        note: 'Rolled back to 3.1.4. Error rate back to normal.',
+      },
+      {
+        at: 7155,
+        status: 'resolved',
+        author: 'Vikram Shah',
+        note: 'Rollback confirmed stable for 15 minutes. Fix tracked for release 3.2.1.',
+      },
     ],
   },
   {
@@ -128,7 +192,12 @@ const SAMPLE_INCIDENTS = [
     assignee: 'Meera Pillai',
     createdMinutesAgo: 140,
     events: [
-      { at: 130, status: 'investigating', author: 'Meera Pillai', note: 'Debug-level logging was left on in two services after last week\'s incident.' },
+      {
+        at: 130,
+        status: 'investigating',
+        author: 'Meera Pillai',
+        note: "Debug-level logging was left on in two services after last week's incident.",
+      },
     ],
   },
   {
@@ -142,8 +211,18 @@ const SAMPLE_INCIDENTS = [
     createdMinutesAgo: 10080,
     events: [
       { at: 10060, status: 'investigating', author: 'Sneha Iyer' },
-      { at: 10020, status: 'identified', author: 'Sneha Iyer', note: 'RESET_TOKEN_TTL env var was renamed in code but not in the production config.' },
-      { at: 9960, status: 'resolved', author: 'Sneha Iyer', note: 'Set the correct variable in production and added a startup check for missing config.' },
+      {
+        at: 10020,
+        status: 'identified',
+        author: 'Sneha Iyer',
+        note: 'RESET_TOKEN_TTL env var was renamed in code but not in the production config.',
+      },
+      {
+        at: 9960,
+        status: 'resolved',
+        author: 'Sneha Iyer',
+        note: 'Set the correct variable in production and added a startup check for missing config.',
+      },
     ],
   },
   {
@@ -157,7 +236,12 @@ const SAMPLE_INCIDENTS = [
     createdMinutesAgo: 5760,
     events: [
       { at: 5750, status: 'investigating', author: 'Nikhil Joshi' },
-      { at: 5700, status: 'resolved', author: 'Nikhil Joshi', note: 'Purged the CDN cache and switched bundles to content-hashed file names.' },
+      {
+        at: 5700,
+        status: 'resolved',
+        author: 'Nikhil Joshi',
+        note: 'Purged the CDN cache and switched bundles to content-hashed file names.',
+      },
     ],
   },
   {
@@ -171,7 +255,12 @@ const SAMPLE_INCIDENTS = [
     createdMinutesAgo: 420,
     events: [
       { at: 410, status: 'investigating', author: 'Ishaan Reddy' },
-      { at: 380, status: 'monitoring', author: 'Ishaan Reddy', note: 'Paused deliveries to this partner and enabled exponential backoff.' },
+      {
+        at: 380,
+        status: 'monitoring',
+        author: 'Ishaan Reddy',
+        note: 'Paused deliveries to this partner and enabled exponential backoff.',
+      },
     ],
   },
 ];
@@ -202,10 +291,17 @@ function buildIncident({ createdMinutesAgo, events, ...fields }, now) {
   for (const event of events) {
     const at = minutesAgo(event.at, now);
     if (event.comment) {
-      incident.timeline.push({ type: 'comment', message: event.comment, author: event.author, createdAt: at });
+      incident.timeline.push({
+        type: 'comment',
+        message: event.comment,
+        author: event.author,
+        createdAt: at,
+      });
     } else {
       if (!canTransition(incident.status, event.status)) {
-        throw new Error(`Bad sample data: ${incident.status} -> ${event.status} in "${fields.title}"`);
+        throw new Error(
+          `Bad sample data: ${incident.status} -> ${event.status} in "${fields.title}"`,
+        );
       }
       incident.timeline.push({
         type: 'status_change',

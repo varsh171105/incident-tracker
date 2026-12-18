@@ -28,7 +28,11 @@ describe('POST /api/incidents', () => {
       resolvedAt: null,
     });
     expect(incident.timeline).toHaveLength(1);
-    expect(incident.timeline[0]).toMatchObject({ type: 'created', toStatus: 'open', author: 'Priya' });
+    expect(incident.timeline[0]).toMatchObject({
+      type: 'created',
+      toStatus: 'open',
+      author: 'Priya',
+    });
 
     // Internal fields stay hidden from API consumers.
     expect(incident).not.toHaveProperty('_id');
