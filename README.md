@@ -1,5 +1,7 @@
 # Incident Tracker
 
+[![CI](https://github.com/varsh171105/incident-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/varsh171105/incident-tracker/actions/workflows/ci.yml)
+
 A full-stack **MERN** application where an engineering team logs technical incidents and
 tracks each one until it is fixed: who reported it, how severe it is, who is on it, what
 has been tried, and how long it took to resolve.
