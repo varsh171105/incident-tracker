@@ -155,3 +155,11 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# --- Project specific ---
+# Keep the example env files in the repo (".env.*" above would ignore them)
+!.env.example
+.DS_Store
+# Playwright end-to-end test output
+test-results/
+playwright-report/
