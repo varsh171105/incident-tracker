@@ -18,10 +18,11 @@
     "dev:demo": "concurrently -n api,web -c blue,magenta \"npm run dev:demo -w server\" \"npm run dev -w client\"",
     "seed": "npm run seed -w server",
     "test": "npm run test -w server && npm run test -w client",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --project=e2e",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "build": "npm run build -w client"
+    "build": "npm run build -w client",
+    "screenshots": "playwright test --project=screenshots"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

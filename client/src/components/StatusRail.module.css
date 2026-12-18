@@ -193,10 +193,17 @@
   text-underline-offset: 3px;
 }
 
-.stopButton:hover .dot,
 .stop[data-selected='true'] .dot {
   border-style: solid;
   background: var(--ink);
+}
+
+/* Only on devices with a real pointer: touch screens keep :hover after a tap. */
+@media (hover: hover) {
+  .stopButton:hover .dot {
+    border-style: solid;
+    background: var(--ink);
+  }
 }
 
 .stop[data-selected='true'] .stopButton {

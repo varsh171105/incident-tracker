@@ -28,7 +28,8 @@ export default function Layout() {
             <NavLink to="/" end className={navClass}>
               Dashboard
             </NavLink>
-            <NavLink to="/incidents" end className={navClass}>
+            {/* No `end`: stays highlighted on /incidents/:id and /incidents/new too. */}
+            <NavLink to="/incidents" className={navClass}>
               Incidents
             </NavLink>
           </nav>

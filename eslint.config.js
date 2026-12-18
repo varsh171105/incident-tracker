@@ -10,8 +10,18 @@ export default [
 
   // Backend, scripts and tooling: Node.js
   {
-    files: ['server/**/*.js', 'e2e/**/*.js', '*.config.js', 'client/vite.config.js'],
+    files: ['server/**/*.js', '*.config.js', 'client/vite.config.js'],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: globals.node },
+  },
+
+  // End-to-end tests run in Node but pass some callbacks to the browser (page.evaluate)
+  {
+    files: ['e2e/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: { ...globals.node, ...globals.browser },
+    },
   },
 
   // Frontend: React in the browser
